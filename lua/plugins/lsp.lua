@@ -7,19 +7,29 @@ return {{
         lspconfig.clangd.setup({})
         lspconfig.cmake.setup({})
         util = require("lspconfig/util")
-        
+       
         lspconfig.gopls.setup({
             cmd = { "gopls", "serve" },
             filetypes = { "go", "gomod" },
             root_dir = util.root_pattern("go.work", "go.mod", ".git"),
             settings = {
-            gopls = {
-                analyses = {
-                    unusedparams = true,
+                gopls = {
+                    analyses = {
+                        unusedparams = true,
+                        unreachable = true,
+                        nilness = true,
+                        shadow = true,
+                    },
+                    staticcheck = true,
+                    gofumpt = true,
+                    hints = {
+                        assignVariableTypes = true,
+                        compositeLiteralFields = true,
+                        constantValues = true,
+                        functionTypeParameters = true,
+                    },
                 },
-                staticcheck = true,
-                },
-            },
+            }
         })
 
         lspconfig.pyright.setup({
@@ -33,8 +43,6 @@ return {{
                 }
             }
         })
-
-        lspconfig.jedi_language_server.setup({})
 
         --Enable (broadcasting) snippet capability for completion
         local capabilities = vim.lsp.protocol.make_client_capabilities()

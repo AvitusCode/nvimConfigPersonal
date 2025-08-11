@@ -31,7 +31,7 @@ vim.keymap.set('v', '<', '<gv', opts)
 vim.keymap.set('v', '>', '>gv', opts)
 
 -- Neotree
-vim.keymap.set('n', '<leader>n', ':Neotree float toggle focus<CR>', opts)
+-- vim.keymap.set('n', '<leader>n', ':Neotree float toggle focus<CR>', opts)
 vim.keymap.set('n', '<C-n>', ':Neotree left toggle focus<CR>', opts)
 
 vim.keymap.set('n', '<leader>ff', function()
