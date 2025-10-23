@@ -24,6 +24,7 @@ vim.opt.smartindent = true
 vim.opt.number = true
 vim.wo.number = true
 vim.opt.relativenumber = true
+vim.opt.cursorline = true
 
 -- Fillchars
 vim.opt.fillchars = {
@@ -55,7 +56,6 @@ vim.opt.imsearch = 0
 vim.cmd([[
     highlight lCursor guifg=NONE guibg=Cyan
 ]])
-
 
 -- vim.opt.foldmethod = "expr"
 -- vim.opt.foldexpr = "nvim_treesitter#foldexpr()"

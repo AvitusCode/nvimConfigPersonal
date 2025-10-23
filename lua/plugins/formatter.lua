@@ -1,11 +1,51 @@
 return {
-    {
-        "mhartington/formatter.nvim",
 
-        config = function()
+    "mhartington/formatter.nvim",
 
-        -- Utilities for creating configurations
-local util = require("formatter.util")
+    config = function()
+        local util = require("formatter.util")
+
+        local function find_project_root()
+            local current_file = util.get_current_buffer_file_path()
+            if not current_file or current_file == "" then
+                return nil
+            end
+
+            local root_files = { '.clang-format', '.git', 'Makefile', 'CMakeLists.txt' }
+            local path = current_file
+            while path ~= "/" do
+                path = vim.fn.fnamemodify(path, ":h")
+                for _, file in ipairs(root_files) do
+                    local file_path = path .. "/" .. file
+                    if vim.fn.filereadable(file_path) == 1 or vim.fn.isdirectory(file_path) == 1 then
+                        return path
+                    end
+                end
+            end
+            return nil
+        end
+
+        local function clang_format()
+            local root = find_project_root()
+
+            if root and vim.fn.filereadable(root .. '/.clang-format') == 1 then
+                return {
+                    exe = "clang-format",
+                    args = { "--style=file", "--assume-filename=" .. root .. "/.clang-format" },
+                    stdin = true
+                }
+            else
+                return {
+                    exe = "clang-format",
+                    args = {
+                        "--style=file",
+                        "--assume-filename=" .. os.getenv("HOME") .. "/.config/clang-format/.clang-format",
+                        "--fallback-style=none"
+                    },
+                    stdin = true
+                }
+            end
+        end
 
 -- Provides the Format, FormatWrite, FormatLock, and FormatWriteLock commands
 require("formatter").setup({
@@ -15,47 +55,16 @@ require("formatter").setup({
     log_level = vim.log.levels.WARN,
     -- All formatter configurations are opt-in
     filetype = {
-        -- Formatter configurations for filetype "lua" go here
-        -- and will be executed in order
-        -- lua = {
-        --   -- "formatter.filetypes.lua" defines default configurations for the
-        --   -- "lua" filetype
-        --   require("formatter.filetypes.lua").stylua,
-
-        --   -- You can also define your own configuration
-        --   function()
-        --     -- Supports conditional formatting
-        --     if util.get_current_buffer_file_name() == "special.lua" then
-        --       return nil
-        --     end
-
-        --     -- Full specification of configurations is down below and in Vim help
-        --     -- files
-        --     return {
-        --       exe = "stylua",
-        --       args = {
-        --         "--search-parent-directories",
-        --         "--stdin-filepath",
-        --         util.escape_path(util.get_current_buffer_file_path()),
-        --         "--",
-        --         "-",
-        --       },
-        --       stdin = true,
-        --     }
-        --   end
-        -- },
-
         lua = {
             require("formatter.filetypes.lua").stylua,
         },
 
-        cpp = {
-            require("formatter.filetypes.cpp").clangformat,
-        },
-
-        c = {
-            require("formatter.filetypes.cpp").clangformat,
-        },
+        c = { clang_format },
+        cpp = { clang_format },
+        h = { clang_format },
+        hpp = { clang_format },
+        objc = { clang_format },
+        objcpp = { clang_format },
 
         cmake = {
             require("formatter.filetypes.cmake").cmakeformat,
@@ -75,14 +84,12 @@ require("formatter").setup({
     },
 })
 
-local augroup = vim.api.nvim_create_augroup
-local autocmd = vim.api.nvim_create_autocmd
-augroup("__formatter__", { clear = true })
-autocmd("BufWritePost", {
-    group = "__formatter__",
-    command = ":FormatWrite",
-})
-
-        end,
-},
+        local augroup = vim.api.nvim_create_augroup
+        local autocmd = vim.api.nvim_create_autocmd
+        augroup("__formatter__", { clear = true })
+        autocmd("BufWritePost", {
+            group = "__formatter__",
+            command = ":FormatWrite",
+        })
+    end,
 }

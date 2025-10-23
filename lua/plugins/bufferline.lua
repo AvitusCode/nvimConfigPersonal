@@ -7,7 +7,7 @@ return {
   },
   opts = {
     options = {
-      mode = "tabs",
+      mode = "buffers",
       diagnostics = "nvim_lsp",
       diagnostics_indicator = function(count, level)
         local icon = level:match("error") and " " or " "
@@ -18,7 +18,7 @@ return {
       color_icons = true,
       show_close_icon = false,
       always_show_bufferline = true,
-      enforce_regular_tabs = true,
+      enforce_regular_tabs = false,
       tab_size = 22,
       max_name_length = 18,
       offsets = {
@@ -30,22 +30,33 @@ return {
           --  padding = 1,
         },
       },
+      show_buffer_close_icons = true,
+      show_duplicate_prefix = false,
+      persist_buffer_sort = true,
+      move_wraps_at_ends = true,
+      sort_by = 'insert_after_current',
     },
   },
   config = function(_, opts)
     require("bufferline").setup(opts)
-    
+
     vim.keymap.set('n', '<leader>tn', ':tabnew<CR>', { desc = 'New Tab' })
     vim.keymap.set('n', '<leader>tc', ':tabclose<CR>', { desc = 'Close Tab' })
     vim.keymap.set('n', '<leader>to', ':tabonly<CR>', { desc = 'Close Other Tabs' })
     vim.keymap.set('n', '<leader>tm', ':tabmove', { desc = 'Move Tab' })
 
-    -- A navigation between tabs
-    vim.keymap.set('n', '<Tab>', ':tabnext<CR>', { desc = 'Next Tab' })
-    vim.keymap.set('n', '<S-Tab>', ':tabprevious<CR>', { desc = 'Previous Tab' })
+    vim.keymap.set('n', '<leader>bn', ':bnext<CR>', { desc = 'Next buffer' })
+    vim.keymap.set('n', '<leader>bp', ':bprevious<CR>', { desc = 'Previous buffer' })
+    vim.keymap.set('n', '<leader>bd', ':bdelete<CR>', { desc = 'Close buffer' })
+    vim.keymap.set('n', '<leader>bo', ':BufOnly<CR>', { desc = 'Close other buffers' })
+
+    vim.keymap.set('n', '<Tab>', ':bnext<CR>', { desc = 'Next buffer' })
+    vim.keymap.set('n', '<S-Tab>', ':bprevious<CR>', { desc = 'Previous buffer' })
 
     for i = 1, 9 do
-        vim.keymap.set('n', '<M-'..i..'>', function() vim.cmd('tabnext '..i) end, { desc = 'Go to Tab '..i })
+      vim.keymap.set('n', '<M-'..i..'>', function()
+        vim.cmd('buffer ' .. i)
+      end, { desc = 'Go to buffer '..i })
     end
   end,
 }

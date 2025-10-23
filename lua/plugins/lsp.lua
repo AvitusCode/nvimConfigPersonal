@@ -4,10 +4,34 @@ return {{
     config = function()
         local lspconfig = require("lspconfig")
         lspconfig.jsonls.setup({})
-        lspconfig.clangd.setup({})
-        lspconfig.cmake.setup({})
         util = require("lspconfig/util")
-       
+        local configs = require("lspconfig.configs")
+
+        if not configs.neocmake then
+            configs.neocmake = {
+                default_config = {
+                    cmd = { "neocmakelsp", "--stdio" },
+                    filetypes = { "cmake" },
+                    root_dir = function(fname)
+                        return util.find_git_ancestor(fname)
+                    end,
+                    single_file_support = true,
+                    on_attach = on_attach,
+                    init_options = {
+                        format = {
+                            enable = true
+                        },
+                        lint = {
+                            enable = true
+                        },
+                        scan_cmake_in_package = false,
+                        semantic_token = false,
+                    }
+                }
+            }
+            lspconfig.neocmake.setup({})
+        end
+
         lspconfig.gopls.setup({
             cmd = { "gopls", "serve" },
             filetypes = { "go", "gomod" },
@@ -32,6 +56,16 @@ return {{
             }
         })
 
+        lspconfig.clangd.setup({
+            cmd = {
+                "clangd",
+                "--query-driver=/usr/bin/g++",
+                "--background-index",
+                "--clang-tidy",
+                "--std=c++20"
+            },
+        })
+
         lspconfig.pyright.setup({
          -- Optional: Add specific settings for Pyright
             settings = {
@@ -50,7 +84,7 @@ return {{
 
         -- Global mappings.
         -- See `:help vim.diagnostic.*` for documentation on any of the below functions
-        vim.keymap.set("n", "<space>e", vim.diagnostic.open_float)
+        vim.keymap.set("n", "<space>i", vim.diagnostic.open_float)
         vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
         vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
         vim.keymap.set("n", "<space>q", vim.diagnostic.setloclist)

@@ -6,8 +6,8 @@ return {
      event = "BufReadPost",
      opts = {
         indent = {
-        char = "·",  -- You can replace it by (·, ▏, ┊ и т.д.)
-        highlight = "IndentBlanklineIndent1",  -- Группа подсветки
+        char = "·",
+        highlight = "IndentBlanklineIndent1",  
       },
      scope = {
          enabled = false,
