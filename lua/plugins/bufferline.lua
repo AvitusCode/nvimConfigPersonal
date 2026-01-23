@@ -4,6 +4,7 @@ return {
   dependencies = {
     "nvim-tree/nvim-web-devicons",
     "neovim/nvim-lspconfig",
+    "famiu/bufdelete.nvim",
   },
   opts = {
     options = {
@@ -40,6 +41,18 @@ return {
   config = function(_, opts)
     require("bufferline").setup(opts)
 
+    local function safe_close_buffer()
+      local bufs = vim.fn.getbufinfo({buflisted = 1})
+
+      if #bufs > 1 then
+        require('bufdelete').bufdelete(0, false)
+      else
+        vim.cmd('enew')
+        require('bufdelete').bufdelete(bufs[1].bufnr, false)
+        vim.notify("Created new buffer - prevented exit", vim.log.levels.INFO)
+      end
+    end
+
     vim.keymap.set('n', '<leader>tn', ':tabnew<CR>', { desc = 'New Tab' })
     vim.keymap.set('n', '<leader>tc', ':tabclose<CR>', { desc = 'Close Tab' })
     vim.keymap.set('n', '<leader>to', ':tabonly<CR>', { desc = 'Close Other Tabs' })
@@ -47,7 +60,10 @@ return {
 
     vim.keymap.set('n', '<leader>bn', ':bnext<CR>', { desc = 'Next buffer' })
     vim.keymap.set('n', '<leader>bp', ':bprevious<CR>', { desc = 'Previous buffer' })
-    vim.keymap.set('n', '<leader>bd', ':bdelete<CR>', { desc = 'Close buffer' })
+    vim.keymap.set('n', '<leader>bd', safe_close_buffer, { desc = 'Close buffer' })
+    vim.keymap.set('n', '<leader>bD', function()
+        require('bufdelete').bufdelete(0, true)
+    end, { desc = 'Force close buffer' })
     vim.keymap.set('n', '<leader>bo', ':BufOnly<CR>', { desc = 'Close other buffers' })
 
     vim.keymap.set('n', '<Tab>', ':bnext<CR>', { desc = 'Next buffer' })

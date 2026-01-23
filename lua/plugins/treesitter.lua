@@ -11,7 +11,7 @@ return {
       -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
       auto_install = true,
       
-      ensure_installed = {'lua', 'python', 'c', 'cpp'},
+      ensure_installed = {'lua', 'python', 'c', 'cpp', 'go', 'markdown', 'markdown_inline'},
 
       highlight = {
         enable = true,
