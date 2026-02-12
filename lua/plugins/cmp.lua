@@ -90,7 +90,7 @@ return {
     })
 
     local capabilities = require("cmp_nvim_lsp").default_capabilities()
-    require("lspconfig").clangd.setup({
+    vim.lsp.config("clangd", {
       capabilities = capabilities,
       cmd = {
         "clangd",
@@ -100,7 +100,7 @@ return {
       },
     })
 
-    require("lspconfig").pyright.setup({
+    vim.lsp.config("pyright", {
       capabilities = capabilities,
       settings = {
         pyright = {
@@ -109,11 +109,18 @@ return {
             useLibraryCodeForTypes = true,
             autoSearchPaths = true,
             diagnosticMode = "workspace",
-            typeCheckingMode = "basic", -- or "strict" for more complex analysis
+            typeCheckingMode = "basic",
           },
         },
+        python = {
+          analysis = {
+            typeCheckingMode = "basic"
+          }
+        }
       },
     })
 
+    vim.lsp.enable("clangd")
+    vim.lsp.enable("pyright")
   end,
 }

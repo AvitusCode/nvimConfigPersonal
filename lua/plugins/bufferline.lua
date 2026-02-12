@@ -3,7 +3,6 @@ return {
   version = "*",
   dependencies = {
     "nvim-tree/nvim-web-devicons",
-    "neovim/nvim-lspconfig",
     "famiu/bufdelete.nvim",
   },
   opts = {
