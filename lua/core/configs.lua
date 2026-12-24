@@ -138,6 +138,9 @@ vim.lsp.config['clangd'] = {
     '--query-driver=/usr/bin/g++',
     '--background-index',
     '--clang-tidy'
+  },
+  init_options = {
+    fallbackFlags = { '-std=c++23' }
   }
 }
 
