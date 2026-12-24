@@ -1,32 +1,30 @@
+---@type string[]
+local parsers = { "lua", "python", "c", "cpp", "go", "markdown", "markdown_inline" }
+
 return {
-    "nvim-treesitter/nvim-treesitter",
-    
-    confing = function()
-
-    require("nvim-treesitter.configs").setup({
-      -- Install parsers synchronously (only applied to `ensure_installed`)
-      sync_install = false,
-
-      -- Automatically install missing parsers when entering buffer
-      -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-      auto_install = true,
-      
-      ensure_installed = {'lua', 'python', 'c', 'cpp', 'go', 'markdown', 'markdown_inline'},
-
-      highlight = {
-        enable = true,
-
-        -- NOTE: these are the names of the parsers and not the filetype. (for example if you want to
-        -- disable highlighting for the `tex` filetype, you need to include `latex` in this list as this is
-        -- the name of the parser)
-        -- list of language that will be disabled
-        -- disable = { "c", "rust" },
-      },
-      autotag = {
-        enable = true,
-      },
+  "nvim-treesitter/nvim-treesitter",
+  branch = "main",
+  lazy = false,
+  build = function()
+    if vim.fn.executable("tree-sitter") == 1 then
+      require("nvim-treesitter").install(parsers):wait(300000)
+    else
+      vim.notify("Install tree-sitter-cli before running :Lazy build nvim-treesitter", vim.log.levels.WARN)
+    end
+  end,
+  config = function()
+    require("nvim-treesitter").setup({
+      install_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "site"),
     })
-   require("nvim-treesitter.install").prefer_git = true
-   
-   end, 
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
+      pattern = { "lua", "python", "c", "cpp", "go", "markdown" },
+      callback = function(event)
+        local lang = vim.treesitter.language.get_lang(event.match)
+        if lang and vim.treesitter.language.add(lang) then
+          vim.treesitter.start(event.buf, lang)
+        end
+      end,
+    })
+  end,
 }

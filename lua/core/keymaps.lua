@@ -48,3 +48,9 @@ vim.keymap.set('n', '<leader>ff', function()
     })
 end, { desc = 'Find File (Tab)' })
 
+
+vim.api.nvim_create_user_command("Hotkeys", function()
+  require("core.hotkeys").open()
+end, { desc = "Show the hotkey guide" })
+
+vim.keymap.set("n", "<leader>?", "<Cmd>Hotkeys<CR>", { desc = "Show the hotkey guide" })

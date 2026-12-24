@@ -1,7 +1,7 @@
 return {
     "L3MON4D3/LuaSnip",
         -- follow latest release.
-        version = "v2.2", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
+        version = "*",
         -- build = "make install_jsregexp" -- install jsregexp (optional!).
     
     config = function()

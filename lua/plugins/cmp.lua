@@ -1,5 +1,5 @@
 return {
-    "hrsh7th/nvim-cmp",
+  "hrsh7th/nvim-cmp",
   dependencies = {
     "hrsh7th/cmp-nvim-lsp",
     "hrsh7th/cmp-buffer",
@@ -13,6 +13,7 @@ return {
     local luasnip = require("luasnip")
 
     cmp.setup({
+      preselect = cmp.PreselectMode.None,
       snippet = {
         expand = function(args)
           luasnip.lsp_expand(args.body)
@@ -27,13 +28,10 @@ return {
         ["<C-f>"] = cmp.mapping.scroll_docs(4),
         ["<C-Space>"] = cmp.mapping.complete(),
         ["<C-e>"] = cmp.mapping.abort(),
-        ["<CR>"] = cmp.mapping.confirm({
-          behavior = cmp.ConfirmBehavior.Replace,
-          select = true, -- Change it to true for an auto choose of the first element
-        }),
+        ["<CR>"] = cmp.mapping.confirm({ select = false }),
         ["<Tab>"] = cmp.mapping(function(fallback)
           if cmp.visible() then
-            cmp.select_next_item()
+            cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
           elseif luasnip.expand_or_jumpable() then
             luasnip.expand_or_jump()
           else
@@ -42,7 +40,7 @@ return {
         end, { "i", "s" }),
         ["<S-Tab>"] = cmp.mapping(function(fallback)
           if cmp.visible() then
-            cmp.select_prev_item()
+            cmp.select_prev_item({ behavior = cmp.SelectBehavior.Select })
           elseif luasnip.jumpable(-1) then
             luasnip.jump(-1)
           else
@@ -59,7 +57,6 @@ return {
       completion = {
         autocomplete = {
           cmp.TriggerEvent.TextChanged,
-          cmp.TriggerEvent.InsertEnter,
         },
         completeopt = "menu,menuone,noinsert,noselect",
       },
@@ -88,39 +85,5 @@ return {
         { name = "cmdline" },
       }),
     })
-
-    local capabilities = require("cmp_nvim_lsp").default_capabilities()
-    vim.lsp.config("clangd", {
-      capabilities = capabilities,
-      cmd = {
-        "clangd",
-        "--background-index",
-        "--clang-tidy",
-        "--header-insertion=never",
-      },
-    })
-
-    vim.lsp.config("pyright", {
-      capabilities = capabilities,
-      settings = {
-        pyright = {
-          disableOrganizeImports = false,
-          analysis = {
-            useLibraryCodeForTypes = true,
-            autoSearchPaths = true,
-            diagnosticMode = "workspace",
-            typeCheckingMode = "basic",
-          },
-        },
-        python = {
-          analysis = {
-            typeCheckingMode = "basic"
-          }
-        }
-      },
-    })
-
-    vim.lsp.enable("clangd")
-    vim.lsp.enable("pyright")
   end,
 }

@@ -1,0 +1,91 @@
+Hotkeys                                                        *hotkeys.txt*
+
+  Space ?            Open or close this guide. You can also use :Hotkeys
+  /word Enter        Search this guide. Use n and N to jump between matches
+  e                  Edit this line in a split. Save with :w and close with :q
+  q or Esc           Close the guide and return to your code
+
+Keys are in Normal mode unless noted. Press Space, then the letters in order.
+
+Completion and snippets · Insert mode ~
+  Enter              Accept your selection, or start a new line if none
+  Tab / Shift-Tab    Select the next or previous suggestion without inserting
+  Ctrl-Space         Show suggestions
+  Ctrl-Y / Ctrl-E    Accept the selection or dismiss the menu
+  Ctrl-B / Ctrl-F    Scroll completion documentation up or down
+  Ctrl-J / Ctrl-K    Expand or jump forward in a snippet, or jump back
+  Ctrl-L             Toggle the signature window
+  Ctrl-^             Switch between English and Russian input
+
+Find files and text ~
+  Space ff           Find files. Ctrl-T opens the result in a new tab
+  Space fb           Search open buffers
+  Space fw           Search project text
+  Space fg           Search with ripgrep arguments
+  Space fv           Search for selected text (Visual mode)
+  Space fh           Search help tags
+  Ctrl-N             Toggle the file tree
+  Space e            Reveal the current file in the tree
+
+File tree · Neo-tree ~
+  Enter or l         Open file or folder
+  h / C              Collapse a folder or collapse all folders
+  S / Ctrl-V         Open in a horizontal or vertical split
+  Ctrl-T / P         Open in a new tab or toggle preview
+  H / /              Toggle hidden files or search by name
+  a / A              Create a file or directory
+  r / m / d          Rename, move or delete
+  y / x / p          Copy, cut or paste
+  q                  Close the tree
+
+Windows, buffers and tabs ~
+  Ctrl-H/J/K/L       Move left/down/up/right. LSP overrides Ctrl-K below
+  Ctrl-Up/Down       Decrease or increase window height
+  Ctrl-Left/Right    Decrease or increase window width
+  Tab / Shift-Tab    Next or previous buffer
+  Space bn / bp      Next or previous buffer
+  Alt-1 to Alt-9     Go to a buffer by number
+  Space bd           Close buffer
+  Space bD           Force close buffer and discard unsaved changes
+  Space tn / tc      New tab or close current tab
+  Space to / tm      Close other tabs or start the tab move command
+
+Code navigation · Requires an attached language server ~
+  gd / gD            Jump to definition or declaration
+  gi / gr            Find implementations or references
+  K / Ctrl-K         Hover documentation or signature help
+  F4                 Switch C/C++ source and header (clangd)
+  Space D            Jump to type definition
+  Space rn           Rename symbol
+  Space ca           Code actions (Normal or Visual mode)
+  Space ls           Search symbols in this document
+  Space gd / gr      Search definitions or references with Telescope
+  Space wa / wr      Add or remove a workspace folder
+  Space wl           List workspace folders
+
+Diagnostics ~
+  [d / ]d            Previous or next diagnostic
+  Space i            Show diagnostic details
+  Space q            Send diagnostics to the location list
+
+Git · Hunk actions require Gitsigns ~
+  Space gs           Search changed files
+  Space gb / gc      Browse branches or commits
+  [c / ]c            Previous or next change
+  Space hp           Preview hunk
+  Space hs / hr      Stage or reset a hunk or Visual selection
+  Space hS / hR      Stage or reset all changes in this buffer
+  Space hu           Undo staging a hunk
+  Space hb / tb      Show line blame or toggle inline blame
+  Space hd / hD      Diff against the index or previous commit
+  Space td           Toggle deleted lines
+  ih                 Select a hunk (Visual or operator-pending mode)
+
+Editing, folding and scrolling ~
+  gcc / gbc          Toggle line or block comment
+  gc / gb            Comment a Visual selection by line or block
+  gcO / gco / gcA    Add a comment above, below or at the end of the line
+  < / >              Indent left or right and keep the Visual selection
+  zR / zM            Open or close all folds
+  Ctrl-U / Ctrl-D    Scroll half a page up or down
+  zt / zz / zb       Put the current line at the top, middle or bottom

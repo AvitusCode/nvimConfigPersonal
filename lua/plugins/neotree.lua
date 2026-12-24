@@ -16,18 +16,7 @@ return {
   },
   config = function()
   
-  vim.cmd([[ let g:neo_tree_remove_legacy_commands = 1 ]])
-  
-   vim.diagnostic.config({
-         signs = {
-           text = {
-             [vim.diagnostic.severity.ERROR] = '',
-             [vim.diagnostic.severity.WARN] = '',
-             [vim.diagnostic.severity.INFO] = '',
-             [vim.diagnostic.severity.HINT] = '󰌵',
-           },
-         }
-       })
+  vim.g.neo_tree_remove_legacy_commands = 1
 
   require("neo-tree").setup({
   close_if_last_window = true, -- Close Neo-tree if it is the last window left in the tab
