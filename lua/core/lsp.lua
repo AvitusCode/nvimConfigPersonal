@@ -52,42 +52,7 @@ vim.lsp.config["gopls"] = {
   }
 }
 
----@param client vim.lsp.Client
----@param bufnr integer
-local function attach_clangd(client, bufnr)
-  vim.keymap.set("n", "<F4>", function()
-    local win = vim.api.nvim_get_current_win()
-    local params = vim.lsp.util.make_text_document_params(bufnr)
-    client:request("textDocument/switchSourceHeader", params, function(err, uri)
-      if not vim.api.nvim_win_is_valid(win) or vim.api.nvim_win_get_buf(win) ~= bufnr then
-        return
-      end
-      if err or not uri or uri == "" then
-        vim.notify(err and err.message or "No matching source or header", vim.log.levels.WARN)
-        return
-      end
-      vim.api.nvim_win_call(win, function()
-        vim.cmd.edit(vim.fn.fnameescape(vim.uri_to_fname(uri)))
-      end)
-    end, bufnr)
-  end, { buffer = bufnr, desc = "Switch C/C++ source and header" })
-end
-
-vim.lsp.config["clangd"] = {
-  on_attach = attach_clangd,
-  root_markers = { ".clangd", "compile_commands.json" },
-  filetypes = { "c", "cpp" },
-  cmd = {
-    "clangd",
-    "--query-driver=/usr/bin/g++",
-    "--background-index",
-    "--clang-tidy",
-    "--header-insertion=never"
-  },
-  init_options = {
-    fallbackFlags = { "-std=c++23" }
-  }
-}
+require("core.cpp").setup(require("config.cpp"))
 
 -- pyright
 vim.lsp.config["pyright"] = {
@@ -104,7 +69,7 @@ vim.lsp.config["pyright"] = {
 }
 
 -- Optional servers can be installed independently.
-for _, name in ipairs({ "jsonls", "neocmake", "gopls", "clangd", "pyright" }) do
+for _, name in ipairs({ "jsonls", "neocmake", "gopls", "pyright" }) do
   if vim.fn.executable(vim.lsp.config[name].cmd[1]) == 1 then
     vim.lsp.enable(name)
   end

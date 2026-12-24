@@ -54,7 +54,7 @@ Code navigation · Requires an attached language server ~
   gd / gD            Jump to definition or declaration
   gi / gr            Find implementations or references
   K / Ctrl-K         Hover documentation or signature help
-  F4                 Switch C/C++ source and header (clangd)
+  F4                 Switch C/C++ source and header (clice or clangd)
   Space D            Jump to type definition
   Space rn           Rename symbol
   Space ca           Code actions (Normal or Visual mode)
